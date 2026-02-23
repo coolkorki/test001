@@ -1,0 +1,265 @@
+:root {
+  --bg: #050505;
+  --paper: #101010;
+  --ink: #f5f5f5;
+  --muted: #b8b8b8;
+  --line: #2a2a2a;
+}
+
+:root[data-theme='light'] {
+  --bg: #f8f8f8;
+  --paper: #ffffff;
+  --ink: #101010;
+  --muted: #4b4b4b;
+  --line: #d4d4d4;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Inter, system-ui, -apple-system, Segoe UI, sans-serif;
+}
+
+body {
+  line-height: 1.55;
+}
+
+.site-header,
+main,
+footer {
+  width: min(1120px, 92vw);
+  margin: 0 auto;
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.4rem 0;
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(6px);
+}
+
+.brand {
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+nav {
+  display: flex;
+  gap: 1.6rem;
+}
+
+.header-actions {
+  display: flex;
+  gap: 0.6rem;
+}
+
+nav a,
+footer a,
+.text-btn {
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+nav a:hover,
+footer a:hover,
+.text-btn:hover {
+  color: var(--ink);
+}
+
+button {
+  border: 1px solid var(--line);
+  padding: 0.75rem 1.1rem;
+  border-radius: 999px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.ghost-btn,
+.text-btn {
+  background: transparent;
+  color: var(--ink);
+}
+
+.solid-btn {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+  font-weight: 600;
+}
+
+.hero {
+  padding: 9.5rem 0 5rem;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+h1,
+h3,
+h4 {
+  font-family: Newsreader, Georgia, serif;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(2.3rem, 6.3vw, 5.2rem);
+  line-height: 1.03;
+  max-width: 14ch;
+  margin-top: 0.45rem;
+}
+
+h1 span {
+  color: color-mix(in srgb, var(--ink) 88%, var(--bg));
+  font-style: italic;
+}
+
+.lead {
+  font-size: clamp(1rem, 2vw, 1.4rem);
+  max-width: 56ch;
+  color: var(--muted);
+  margin: 1.3rem 0 0;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  padding: 2rem 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.stats article {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 0.9rem;
+  padding: 1.2rem;
+}
+
+.stats h2 {
+  margin: 0;
+  font-size: clamp(1.6rem, 3.3vw, 2.3rem);
+}
+
+.stats p {
+  margin: 0.25rem 0 0;
+  color: var(--muted);
+}
+
+.chapter {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 1.2rem;
+  padding: 4rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.chapter.reverse .chapter-copy {
+  margin-left: 4rem;
+}
+
+.chapter-number {
+  color: var(--muted);
+  font-size: 0.9rem;
+  letter-spacing: 0.1em;
+}
+
+.chapter-copy h3 {
+  font-size: clamp(1.8rem, 4vw, 3.2rem);
+  max-width: 18ch;
+}
+
+.chapter-copy p {
+  max-width: 60ch;
+  color: var(--muted);
+}
+
+.cta {
+  padding: 6rem 0;
+}
+
+h4 {
+  font-size: clamp(1.8rem, 3.9vw, 3rem);
+  max-width: 20ch;
+  margin: 0.4rem 0 1.5rem;
+}
+
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.4rem 0 2.4rem;
+  color: var(--muted);
+}
+
+footer div {
+  display: flex;
+  gap: 1.1rem;
+}
+
+@media (max-width: 920px) {
+  .site-header {
+    gap: 0.8rem;
+  }
+
+  .header-actions {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+}
+
+@media (max-width: 840px) {
+  nav {
+    display: none;
+  }
+
+  .hero {
+    padding-top: 6rem;
+  }
+
+  .stats {
+    grid-template-columns: 1fr;
+  }
+
+  .chapter {
+    grid-template-columns: 1fr;
+  }
+
+  .chapter.reverse .chapter-copy {
+    margin-left: 0;
+  }
+
+  .hero-actions {
+    flex-wrap: wrap;
+  }
+
+  footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.8rem;
+  }
+}

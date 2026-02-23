@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MonoLearn — Language learning, told beautifully</title>
+    <meta
+      name="description"
+      content="A minimal, black-and-white language learning experience with cinematic storytelling and modern typography."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:opsz,wght@6..72,400;6..72,600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="brand">MonoLearn</div>
+      <nav>
+        <a href="#story">Story</a>
+        <a href="#tutors">Tutors</a>
+        <a href="#how">How it works</a>
+      </nav>
+      <div class="header-actions">
+        <button class="ghost-btn" id="themeToggle" type="button" aria-label="Switch to light mode">
+          Light mode
+        </button>
+        <button class="ghost-btn">Start now</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="story">
+        <p class="eyebrow">Language learning, rewritten.</p>
+        <h1>
+          Learn to speak <span>with people</span>, not with textbooks.
+        </h1>
+        <p class="lead">
+          A quiet, focused space where every lesson feels like a chapter—crafted for your pace,
+          your goals, and your voice.
+        </p>
+        <div class="hero-actions">
+          <button class="solid-btn">Find your tutor</button>
+          <button class="text-btn">Watch the story</button>
+        </div>
+      </section>
+
+      <section class="stats">
+        <article>
+          <h2>50k+</h2>
+          <p>expert tutors</p>
+        </article>
+        <article>
+          <h2>120+</h2>
+          <p>languages</p>
+        </article>
+        <article>
+          <h2>1:1</h2>
+          <p>tailored lessons</p>
+        </article>
+      </section>
+
+      <section class="chapter" id="tutors">
+        <div class="chapter-number">01</div>
+        <div class="chapter-copy">
+          <h3>Meet tutors who teach like storytellers.</h3>
+          <p>
+            From first words to fluent conversations, every tutor shapes lessons around your world.
+            Clear guidance. Real dialogue. Progress you can feel week by week.
+          </p>
+        </div>
+      </section>
+
+      <section class="chapter reverse" id="how">
+        <div class="chapter-number">02</div>
+        <div class="chapter-copy">
+          <h3>Build confidence in scenes, not drills.</h3>
+          <p>
+            Practice job interviews, travel moments, and everyday life. Learn grammar naturally,
+            inside conversations that matter.
+          </p>
+        </div>
+      </section>
+
+      <section class="cta">
+        <p class="eyebrow">Your next chapter starts today.</p>
+        <h4>Try a first lesson and hear your progress instantly.</h4>
+        <button class="solid-btn">Begin in black &amp; white</button>
+      </section>
+    </main>
+
+    <footer>
+      <p>© 2026 MonoLearn</p>
+      <div>
+        <a href="#">Instagram</a>
+        <a href="#">YouTube</a>
+        <a href="#">X</a>
+      </div>
+    </footer>
+
+    <script>
+      const root = document.documentElement;
+      const button = document.getElementById('themeToggle');
+      const saved = localStorage.getItem('theme');
+      const systemPrefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+
+      const applyTheme = (theme) => {
+        root.setAttribute('data-theme', theme);
+        button.textContent = theme === 'dark' ? 'Light mode' : 'Dark mode';
+        button.setAttribute(
+          'aria-label',
+          theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'
+        );
+      };
+
+      applyTheme(saved || (systemPrefersLight ? 'light' : 'dark'));
+
+      button.addEventListener('click', () => {
+        const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+        localStorage.setItem('theme', next);
+      });
+    </script>
+  </body>
+</html>
